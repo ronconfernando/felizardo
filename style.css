@@ -1,0 +1,160 @@
+:root {
+    --cor-bg: #f0f4f8;
+    --cor-card: #ffffff;
+    --cor-texto: #2c3e50;
+    --cor-secundaria: #1e88e5;
+    --cor-card-gradient-end: #e6eaf2;
+    --cor-borda: #ccc;
+}
+body.dark {
+    /* Paleta de cores de alto contraste para melhor legibilidade */
+    --cor-bg: #111827;                /* Fundo cinza-azulado bem escuro */
+    --cor-card: #1f2937;              /* Cards e container em um tom mais claro */
+    --cor-texto: #f3f4f6;             /* Texto claro para ótimo contraste */
+    --cor-secundaria: #38bdf8;        /* Azul vibrante para títulos e destaques */
+    --cor-card-gradient-end: #1a222e;  /* Gradiente sutil para os cards */
+    --cor-borda: #374151;             /* Borda definida, mas suave */
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter', sans-serif;}
+body{
+    min-height:100vh;
+    background:var(--cor-bg);
+    display:flex;
+    justify-content:center;
+    padding:20px;
+    transition: 0.3s;
+}
+.container{width:100%;max-width:1200px;background:var(--cor-card);border-radius:15px;box-shadow:0 12px 25px rgba(0,0,0,0.08);padding:30px;transition:0.3s;position:relative;}
+h1{text-align:center;margin-bottom:30px;color:var(--cor-texto);font-size:2.4rem;}
+/* Cards */
+.cards{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:30px;}
+.card{flex:1 1 calc(25% - 20px);padding:25px;border-radius:12px;background:linear-gradient(145deg,var(--cor-card),var(--cor-card-gradient-end));box-shadow:0 6px 15px rgba(0,0,0,0.05);color:var(--cor-texto);font-weight:500;font-size:1rem;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:0.3s;position:relative;}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,0.12);}
+.card-title{font-size:1.3rem;font-weight:600;color:var(--cor-secundaria);margin-bottom:10px;text-align:center;}
+.valor-grande{font-size:2.2rem;font-weight:700;text-align:center;margin-top:5px;}
+.despesas-total .valor-grande{color:#f44336;}
+.saldo-atual .valor-grande::before,
+.despesas-total .valor-grande::before,
+.total-geral .valor-grande::before { content: 'R$ '; }
+.total-geral .valor-grande{color:#ff9800;}
+.salario-detalhe p{margin:5px 0;font-weight:500;font-size:1rem;}
+
+/* Formulário */
+form{display:flex;flex-wrap:wrap;gap:15px;margin-bottom:30px;}
+input,select,button{padding:12px;font-size:1rem;border-radius:8px;border:1px solid var(--cor-borda);transition:0.3s;}
+input,select{flex:1 1 180px;background:var(--cor-card);color:var(--cor-texto);}
+body.dark input::placeholder { color: #8a8a9e; }
+button{border:none;cursor:pointer;flex-grow:1;font-weight:600;}
+.btn-principal{background-color:var(--cor-secundaria);color:white;}
+.btn-principal:hover{background-color:#1565c0;}
+#btn-salvar{background-color:#2e7d32;color:white;flex-grow: 0.5;} /* Cor verde para salvar */
+
+/* Tabela */
+table{width:100%;border-collapse:collapse;margin-bottom:20px;table-layout:fixed;}
+th,td{padding:12px;text-align:center;border-bottom:1px solid var(--cor-borda);word-wrap:break-word;color:var(--cor-texto);}
+th{background-color:var(--cor-secundaria);color:white;font-weight:600;}
+body.dark th {color: var(--cor-bg);}
+
+tbody tr:nth-child(even){background-color:#f7f9fc;}
+body.dark tbody tr:nth-child(even){background-color:#2a2a3a;}
+.tipo{font-weight:bold;padding:6px 10px;border-radius:6px;text-align:center;color:white;}
+/* Tipos */
+.salario-tipo,.recebimento{background-color:#2e7d32;}
+.despesa{background-color:#c62828;}
+.lazer{background-color:#ff5722;}
+.cartao{background-color:#9c27b0;}
+.alimentacao{background-color:#ff9800;}
+.transporte{background-color:#00bcd4;}
+.investimento{background-color:#607d8b;}
+.btn-delete{background-color:#e53935;color:white;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;transition:0.3s;}
+.btn-delete:hover{background-color:#b71c1c;}
+
+/* Botão de Limpar Dados */
+#btn-limpar-dados {
+    background-color: #c62828; /* Vermelho para indicar perigo */
+    color: white;
+}
+#btn-limpar-dados:hover { background-color: #b71c1c; }
+
+/* Gráfico centralizado */
+/* Seção Inferior: Gráfico e Metas */
+.bottom-section {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap; /* Para telas menores */
+}
+.grafico-container {
+    flex: 1;
+    min-width: 300px;
+}
+.metas-container {
+    flex: 1;
+    min-width: 300px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--cor-card);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+.metas-container h2 {
+    text-align: center;
+    color: var(--cor-secundaria);
+    margin-bottom: 20px;
+}
+#meta-form { display: flex; gap: 10px; margin-bottom: 20px; }
+#meta-form input { flex-grow: 1; }
+#meta-form button { flex-grow: 0; }
+.meta-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid var(--cor-borda); }
+.meta-item:last-child { border-bottom: none; }
+.meta-item p { flex-grow: 1; margin-right: 10px; color: var(--cor-texto); }
+.meta-acoes button { background: none; border: none; font-size: 1.5rem; cursor: pointer; margin-left: 8px; }
+
+
+/* Botão de Tema */
+#theme-toggle{position:absolute;top:30px;right:30px;background:transparent;border:none;font-size:1.5rem;cursor:pointer;color:var(--cor-texto);transition:transform 0.3s ease;}
+#theme-toggle:hover{transform:scale(1.2);}
+
+/* Esconde o ícone de lua no modo escuro */
+body.dark #theme-toggle::before {
+    content: '☀️';
+    font-size: 1.5rem; /* Garante que o sol seja visível */
+}
+body.dark #theme-toggle {font-size: 0;} /* Esconde o emoji original */
+
+/* Modal de Histórico */
+#modal-historico {
+    width: 90%;
+    max-width: 600px;
+    border: none;
+    border-radius: 10px;
+    padding: 20px;
+    background: var(--cor-card);
+    color: var(--cor-texto);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+#modal-historico::backdrop { 
+    background: rgba(0, 0, 0, 0.5); 
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h2 { color: var(--cor-secundaria); }
+#btn-fechar-modal { background: transparent; border: none; font-size: 1.5rem; cursor: pointer; color: var(--cor-texto); }
+.historico-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid var(--cor-borda); }
+.historico-item:last-child { border-bottom: none; }
+.historico-item span { font-size: 0.9rem; }
+.historico-item .acoes button { font-size: 0.8rem; padding: 5px 10px; margin-left: 5px; }
+.btn-restaurar { background-color: #2e7d32; }
+.btn-restaurar:hover { background-color: #1b5e20; }
+.btn-excluir-hist { background-color: #e53935; }
+.btn-excluir-hist:hover { background-color: #b71c1c; }
+
+@media(max-width:900px){
+    .cards{flex-direction:column;}
+    form{flex-direction:column;}
+    .bottom-section { flex-direction: column; }
+}
+@media(max-width: 600px) {
+    #theme-toggle {top: 20px; right: 20px;}
+}

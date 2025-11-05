@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle Financeiro</title>
+
+<link rel="stylesheet" href="style.css"> 
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <h1>CONTROLE FINANCEIRO</h1>
+    <button id="theme-toggle">🌙</button>
+
+    <div class="cards">
+        <div class="card salario-detalhe">
+            <div class="card-title">SALÁRIO DATAS:</div>
+            <div id="salario-lista"></div>
+        </div>
+        <div class="card saldo-atual">
+            <div class="card-title">SALDO ATUAL:</div>
+            <p class="valor-grande"><span id="saldoTotal">0.00</span></p>
+        </div>
+        <div class="card despesas-total">
+            <div class="card-title">TOTAL DE DESPESAS:</div>
+            <p class="valor-grande"><span id="totalDespesas">0.00</span></p>
+        </div>
+        <div class="card total-geral">
+            <div class="card-title">VALOR TOTAL:</div>
+            <p class="valor-grande"><span id="valorTotal">0.00</span></p>
+        </div>
+    </div>
+
+    <form id="finance-form">
+        <input type="date" id="data" required disabled autocomplete="off">
+        <input type="number" id="valor" placeholder="Valor R$" step="0.01" required disabled autocomplete="off">
+        <select id="tipo" required disabled>
+            <option value="">Tipos</option>
+            <option value="salario">Salário</option>
+            <option value="recebimento">Recebimento</option>
+            <option value="despesa">Despesa</option>
+            <option value="lazer">Lazer</option>
+            <option value="cartao">Cartão de Crédito</option>
+            <option value="alimentacao">Alimentação</option>
+            <option value="transporte">Transporte</option>
+            <option value="investimento">Investimento</option>
+        </select>
+        <input type="text" id="descricao" placeholder="Descrição" required disabled autocomplete="off">
+        <button type="submit" class="btn-principal" disabled>Adicionar</button>
+        <button type="button" id="btn-salvar" disabled>Salvar</button>
+    </form>
+
+    <div class="filters">
+        <select id="filterTipo">
+            <option value="">Filtrar por tipo</option>
+            <option value="salario">Salário</option>
+            <option value="recebimento">Recebimento</option>
+            <option value="despesa">Despesa</option>
+            <option value="lazer">Lazer</option>
+            <option value="cartao">Cartão de Crédito</option>
+            <option value="alimentacao">Alimentação</option>
+            <option value="transporte">Transporte</option>
+            <option value="investimento">Investimento</option>
+        </select>
+        <select id="filterMes">
+            <option value="">Filtrar por mês</option>
+            <option value="0">Janeiro</option>
+            <option value="1">Fevereiro</option>
+            <option value="2">Março</option>
+            <option value="3">Abril</option>
+            <option value="4">Maio</option>
+            <option value="5">Junho</option>
+            <option value="6">Julho</option>
+            <option value="7">Agosto</option>
+            <option value="8">Setembro</option>
+            <option value="9">Outubro</option>
+            <option value="10">Novembro</option>
+            <option value="11">Dezembro</option>
+        </select>
+        <button id="btn-historico">Ver Histórico</button>
+        <button id="btn-limpar-dados">Limpar Dados</button>
+    </div>
+
+    <table id="finance-table">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Valor R$</th>
+                <th>Tipos</th>
+                <th>Descrição</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <div class="bottom-section">
+        <div class="grafico-container">
+            <canvas id="grafico" height="200"></canvas>
+        </div>
+        <div class="metas-container">
+            <h2>Metas do Mês</h2>
+            <form id="meta-form">
+                <input type="text" id="meta-descricao" placeholder="Descreva sua meta..." required disabled autocomplete="off">
+                <button type="submit" class="btn-principal" disabled>Adicionar Meta</button>
+            </form>
+            <div id="metas-lista">
+                <p>Carregando banco de dados...</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<dialog id="modal-historico">
+    <div class="modal-header">
+        <h2>Histórico de Alterações</h2>
+        <button id="btn-fechar-modal">X</button>
+    </div>
+    <div id="lista-historico"></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
